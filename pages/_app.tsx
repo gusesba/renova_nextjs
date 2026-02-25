@@ -1,6 +1,7 @@
 import type { AppProps } from 'next/app';
 import { useState } from 'react';
 import { SSRProvider } from 'react-bootstrap';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 import MyAlert from '../components/alerts/MyAlert';
 import AlertContext from '../contexts/AlertContext';
 import './globals.css';
@@ -22,6 +23,7 @@ function MyApp({ Component, pageProps }: AppPropsWithLayout) {
       <AlertContext.Provider value={{ alerts, setAlerts }}>
         <MyAlert />
         {getLayout(<Component {...pageProps} />)}
+        <SpeedInsights />
       </AlertContext.Provider>
     </SSRProvider>
   );
